@@ -11,17 +11,17 @@ h1,h2,.f,#pull{font-family:Bungee,Impact,sans-serif;font-weight:400;margin:0}
 button{font:600 12px Rubik,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:0;border-radius:8px;padding:6px 8px;cursor:pointer;box-shadow:0 3px 0 #0006;transition:transform .15s,filter .15s}
 button:hover{filter:brightness(1.12)}button:active{transform:translateY(3px);box-shadow:none}button:disabled{opacity:.5}
 .red{background:#e4503f}.green{background:#2f9e6b}.amber{background:#d98a1f}
-main{display:grid;grid-template-columns:170px 1fr 176px;gap:8px;height:100%;max-width:860px;margin:auto;padding:6px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
+main{display:grid;grid-template-columns:170px 1fr 176px;gap:8px;height:100%;max-width:1100px;margin:auto;grid-template-rows:minmax(0,1fr);padding:6px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
 aside{background:#0b1b1fcc;border-radius:10px;padding:6px;overflow:auto}
 .box2{background:var(--panel);border-radius:8px;padding:4px 6px;margin-bottom:5px;text-align:center}.box2 b{font-size:17px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:5px}.stats .box2{margin:0}
 .bar{height:8px;background:#0007;border-radius:5px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;transition:width .5s}
 .x span{display:inline-block;min-width:54px;background:#2f7fd1;border-radius:6px;padding:2px;font-size:16px}.x span+span{background:#e4503f}
-section{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;text-align:center}
-#tower{width:192px;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.8,.5,1);border-bottom:5px solid #000a;margin:4px 0}
-.lv{display:flex;gap:3px;margin-bottom:3px}
-.b{width:62px;height:min(27px,6.2vh);padding:0;border-radius:4px;background:linear-gradient(#eeb76e,#c9863f);color:#2b1a0a}
-.b:disabled{opacity:.85}.gone{visibility:hidden}.glue{box-shadow:inset 0 0 0 3px var(--good)}.sel{box-shadow:0 0 0 3px var(--bad);transform:scale(1.06)}
+section{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;text-align:center}
+#wrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center}#tower{height:100%;width:auto;aspect-ratio:.56;max-width:92%;display:flex;flex-direction:column;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.8,.5,1);border-bottom:5px solid #000a;margin:4px 0}
+.lv{flex:1;min-height:0;display:flex;gap:3px;margin-bottom:2px}
+.b{flex:1;min-width:0;padding:0;line-height:1;font-size:min(14px,2.6vh);border-radius:4px;background:linear-gradient(#eeb76e,#c9863f);color:#2b1a0a}
+.b:disabled{opacity:.85}.gone{visibility:hidden}.glue{position:relative;box-shadow:inset 0 -4px 0 #3fbf4a}.glue:after{content:"";position:absolute;inset:-4px -5px -6px;pointer-events:none;z-index:1;background:radial-gradient(circle at 0 50%,#5be05b 0 6px,#0000 7px),radial-gradient(circle at 100% 40%,#3fbf4a 0 6px,#0000 7px),radial-gradient(ellipse 9px 8px at 28% 92%,#5be05b 90%,#0000),radial-gradient(ellipse 5px 11px at 68% 90%,#48d152 90%,#0000),radial-gradient(ellipse 14px 4px at 55% 8%,#8cf58c 90%,#0000);animation:goo 1.1s ease-in-out infinite alternate}@keyframes goo{to{transform:scale(1.04,1.18)}}.sel{box-shadow:0 0 0 3px var(--bad);transform:scale(1.06)}
 .out{animation:out .35s forwards}@keyframes out{to{transform:translateX(var(--dx));opacity:0}}
 .drop .b{animation:drop .8s ease-in forwards}@keyframes drop{to{transform:translate(var(--dx),260px) rotate(200deg);opacity:0}}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:3px 0 8px}
@@ -29,7 +29,7 @@ section{display:flex;flex-direction:column;align-items:center;justify-content:fl
 .card i{font-style:normal;font-size:21px}.card.t{background:linear-gradient(160deg,#b9a6ff,#4a3a93);color:#fff}
 .card.empty{background:#0004;border:2px dashed #fff3;box-shadow:none;animation:none}
 @keyframes deal{from{transform:translateY(-30px) rotate(-12deg);opacity:0}}
-#pull{width:192px;background:var(--wood);color:#2b1a0a;padding:8px;font-size:15px}#msg{min-height:32px}
+#pull{width:100%;max-width:240px;background:var(--wood);color:#2b1a0a;padding:14px;font-size:20px;flex:none;margin-top:4px}#msg{min-height:72px;background:var(--panel);border:2px solid var(--wood);border-radius:10px;padding:10px;font-size:15px;font-weight:600;text-align:center}
 .ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:8px;z-index:5}.ov.on{display:flex}
 .box{background:#12282e;border:2px solid #e4503f;border-radius:14px;padding:10px;width:100%;max-width:640px;max-height:100%;overflow:auto;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}}
@@ -42,37 +42,49 @@ section{display:flex;flex-direction:column;align-items:center;justify-content:fl
 #help{position:fixed;top:calc(5px + env(safe-area-inset-top,0px));right:max(6px,env(safe-area-inset-right,0px));width:32px;height:32px;padding:0;border-radius:50%;z-index:9;background:var(--wood);color:#2b1a0a}
 input{font:14px Rubik,system-ui,sans-serif;padding:7px;border-radius:8px;border:0;width:150px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+.info{position:sticky;top:0;z-index:1;background:var(--panel);border:2px solid var(--wood);border-radius:10px;padding:8px;margin-top:8px;font-size:13px;text-align:center}#close{margin-top:8px;width:100%}
+.b{background-image:repeating-linear-gradient(175deg,#0000 0 5px,#7a43151f 6px 7px),linear-gradient(#eeb76e,#c9863f)}
+.b.k-altin{background:linear-gradient(110deg,#b8860b,#ffe680 45%,#c9961a);background-size:250%;animation:shine 2s linear infinite}@keyframes shine{to{background-position:250%}}
+.b.k-patla{background:repeating-linear-gradient(45deg,#e4503f 0 7px,#2b1a0a 7px 14px);color:#fff;animation:warn .6s infinite alternate}@keyframes warn{to{filter:brightness(1.4)}}
+.b.k-yapis{background:linear-gradient(#ffd34d,#d98a1f)}.b.k-onar{background:linear-gradient(#9fe3ff,#3d8fc4)}
+.card svg{width:78%}.info svg{width:56px;display:block;margin:auto}
+#crt{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:var(--crt,.5);background:repeating-linear-gradient(#0000 0 2px,#0009 3px 4px),radial-gradient(ellipse,#0000 55%,#000c);animation:flick .12s steps(2) infinite}
+#crt:after{content:"";position:absolute;left:0;right:0;height:18%;background:linear-gradient(#0000,#fff2,#0000);animation:roll 6s linear infinite}
+@keyframes flick{50%{filter:brightness(1.3)}}@keyframes roll{from{top:-20%}to{top:110%}}
+#menu>#lang{position:absolute;right:14px;bottom:14px}#crtr{width:100%}
+.p{position:fixed;pointer-events:none;z-index:25;font-size:26px;animation:fly .8s ease-out forwards}@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(2) rotate(200deg);opacity:0}}
+#shield{position:fixed;inset:0;pointer-events:none;z-index:26;display:flex;align-items:center;justify-content:center;background:#1e78ffaa;animation:sh 1.8s forwards}#shield svg{height:70%;animation:pop .5s cubic-bezier(.3,1.8,.5,1)}@keyframes sh{0%{opacity:0}15%,65%{opacity:1}100%{opacity:0}}
 </style></head><body>
 <button id="help" aria-label="Rehberi aç">?</button>
 <main>
 <aside><div class="box2" style="background:#2f7fd1"><b class="f" id="round"></b><div id="boss"></div></div><div class="box2">En az <b id="target" style="color:var(--bad)"></b></div><div class="box2">Puan <b id="score"></b><div class="bar"><i id="sb"></i></div></div><div class="box2 x"><span id="cv"></span> × <span id="cm"></span></div><div class="box2" id="stabt"></div><div class="stats" id="res"></div><button class="amber" id="back" style="width:100%;margin-top:6px">Menü</button></aside>
-<section><div id="tower"></div><div id="msg" aria-live="polite"></div><button id="pull">Bloğu çek</button></section>
-<aside style="padding-top:36px"><b id="jn"></b><div class="slots" id="js"></div><b id="tn"></b><div class="slots" id="ts"></div></aside>
+<section><div id="wrap"><div id="tower"></div></div><button id="pull">Bloğu çek</button></section>
+<aside style="padding-top:36px"><b id="jn"></b><div class="slots" id="js"></div><b id="tn"></b><div class="slots" id="ts"></div><div id="msg" aria-live="polite"></div></aside>
 </main>
-<div class="ov" id="menu"><h1>DENGESİZ</h1><div class="row"><button id="prof"></button><button id="play" style="background:#2f7fd1"></button><button class="green" id="coll">Koleksiyon</button><button class="amber" disabled>Ayarlar</button><button class="red" disabled>Çıkış</button></div></div>
+<div class="ov" id="menu"><h1>DENGESİZ</h1><div class="row"><button id="prof" translate="no"></button><button id="play" style="background:#2f7fd1"></button><button class="green" id="coll">Koleksiyon</button><button class="amber" id="set">Ayarlar</button><button class="red" disabled>Çıkış</button></div><button id="lang" translate="no"></button></div>
 <div class="ov" id="shop"><div class="box" id="shopb"></div></div>
 <div class="ov" id="turn"><h2>Telefonunu yan çevir ↻</h2></div>
 <div class="ov" id="guide"><div class="box"><h2>Rehber</h2><div id="gtext"></div><button id="close">Kapat</button></div></div>
 <script>
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const T={normal:['','Düz','Sadece puan.',60],altin:['🪙','Altın','+1 para.',8],patla:['💥','Patlayıcı','Puan 2 katı, ek 8 denge kaybı.',10],yapis:['🍯','Yapışkan','Denge kaybı yarıya iner.',11],onar:['🔧','Onaran','10 denge geri verir.',8]};
-const J={tek:['Tek Haneli','Tek haneli blokta kayıp, değerin iki katı yüzde kadar azalır (7 → %14).',7],temel:['Temel Ustası','Alt 3 katta kayıp %30 az.',7],cambaz:['Cambaz','Denge 40 altındayken kayıp %25 az.',8],tefeci:['Tefeci','Aşama ödülü iki kat.',9],simya:['Simyacı','Altın blok 2 para verir.',6],barut:['Barutçu','Patlayıcı +15 puan.',6],sarhos:['Sarhoş Denge','Denge 40 altındayken puan 1,5 kat.',9],sigorta:['Sigorta','Her aşamada bir yıkılmayı önler.',11],agir:['Ağır Top','10 ve üstü bloklar +5 puan.',6]};
+const J={tek:['Tek Haneli','Tek haneli blokta kayıp, değerin iki katı yüzde kadar azalır (7 → %14).',7],temel:['Temel Ustası','Alt 3 katta kayıp %30 az.',7],cambaz:['Cambaz','Denge 40 altındayken kayıp %25 az.',8],tefeci:['Tefeci','Aşama ödülü iki kat.',9],simya:['Simyacı','Altın blok 2 para verir.',6],barut:['Barutçu','Patlayıcı +15 puan.',6],sarhos:['Sarhoş Denge','Denge 40 altındayken puan 1,5 kat.',9],sigorta:['Sigorta','Bir kereliğine yıkılmayı (ani devrilme dahil) önler, denge 50 olur, can gitmez. Sonra kart silinir.',11],agir:['Ağır Top','10 ve üstü bloklar +5 puan.',6]};
 const K={slime:['Slime Bombası','Bir bloğa at: o kat ve komşu katlar 2 çekiş boyunca %60 az sarsılır, yıkılmaz.',6],kiris:['Destek Kirişi','+25 denge.',5],rontgen:['Röntgen','4 gizli bloğu gösterir.',3],donus:['Geri Dönüş','Son bloğu yerine koyar, +12 denge.',5],tuy:['Tüy','Sonraki çekiş dengeyi düşürmez.',6]};
 const B=[['Rüzgâr','Her çekiş +3 kayıp.'],['Deprem','Her 3. çekiş +10 kayıp.'],['Sis','Risk tahmini görünmez.']];
 let S,R,sel=null,aim=-1;
 function block(){let x=rnd(97),type='normal';for(const k in T){x-=T[k][3];if(x<0){type=k;break}}return{type,v:3+rnd(12),seen:false,gone:false}}
-const build=()=>[...Array(8)].map(()=>[block(),block(),block()]);
+const build=()=>[...Array(12)].map(()=>[block(),block(),block()]);
 const has=k=>S.j.includes(k),boss=()=>S.stage===3?(S.ante-1)%3:-1;
 const snap=()=>S.snap=JSON.stringify([S.coins,S.j,S.t]);
 function newRun(){S={ante:1,stage:1,lives:2,coins:3,j:[],t:['slime']};snap();start()}
 function start(){R={score:0,stab:100,pulls:0,last:null,slime:null,tuy:false,over:false,lean:0,calc:null,ins:has('sigorta'),target:Math.round(40*(1+.45*(S.ante-1))*[1,1.35,1.7][S.stage-1]),tower:build()};sel=null;aim=-1;say('Bir blok seç. Alttakiler daha risklidir.');draw()}
 const left=r=>R.tower[r].filter(b=>!b.gone).length;
-const can=(r,c)=>r>0&&!R.tower[r][c].gone&&left(r)>1;
+const can=(r,c)=>{const w=R.tower[r];return r>0&&!w[c].gone&&(c===1?!w[0].gone&&!w[2].gone:!w[1].gone)};
 const glued=r=>R.slime&&Math.abs(R.slime.r-r)<=1;
-function cost(r,c,b,known){let k=4+r*.9;if(left(r)<3)k+=3;if(c!==1&&R.tower[r][1].gone)k+=5;
+function cost(r,c,b,known){let k=4+r*.55;if(left(r)<3)k+=3;
 if(boss()===0)k+=3;if(boss()===1&&(R.pulls+1)%3===0)k+=10;
 if(known){if(b.type==='patla')k+=8;if(b.type==='yapis')k*=.5;if(has('tek')&&b.v<10)k*=1-b.v*.02}
-if(has('temel')&&r>4)k*=.7;if(has('cambaz')&&R.stab<40)k*=.75;if(glued(r))k*=.4;return R.tuy?0:Math.round(k)}
+if(has('temel')&&r>8)k*=.7;if(has('cambaz')&&R.stab<40)k*=.75;if(glued(r))k*=.4;return R.tuy?0:Math.round(k)}
 const risk=(s,r)=>glued(r)?0:s<=0?1:s<50?(50-s)/140:0;
 const say=t=>$('msg').textContent=t;
 const IC={tek:'1️⃣',temel:'🧱',cambaz:'🤸',tefeci:'💰',simya:'⚗️',barut:'🧨',sarhos:'🍷',sigorta:'🛡️',agir:'🏋️',slime:'🟢',kiris:'🪵',rontgen:'👁️',donus:'↩️',tuy:'🪶'};
@@ -88,7 +100,7 @@ $('cv').textContent=R.calc?R.calc[0]:0;$('cm').textContent=R.calc?R.calc[1]:1;
 $('stabt').innerHTML='Denge <b>'+R.stab+'</b><div class="bar"><i style="width:'+R.stab+'%;background:var(--'+(R.stab<50?'bad':'good')+')"></i></div>';
 $('res').innerHTML=[['Can',S.lives],['Para',S.coins],['Ante',S.ante],['Aşama',S.stage+'/3']].map(a=>'<div class="box2">'+a[0]+'<br><b>'+a[1]+'</b></div>').join('');
 const t=$('tower');t.className='';t.innerHTML='';t.style.transform='rotate('+R.lean+'deg)';
-R.tower.forEach((row,r)=>{const d=document.createElement('div');d.className='lv';row.forEach((b,c)=>{const e=document.createElement('button');e.className='b'+(b.gone?' gone':'')+(glued(r)?' glue':'')+(sel&&sel[0]===r&&sel[1]===c?' sel':'');e.style.setProperty('--dx',(c-1||(r%2?1:-1))*90+'px');e.textContent=b.seen?T[b.type][0]+b.v:'';e.disabled=R.over||(aim<0&&!can(r,c));e.setAttribute('aria-label','Kat '+(8-r)+', blok '+(c+1));e.onclick=()=>{if(!busy)pick(r,c)};d.append(e)});t.append(d)});
+R.tower.forEach((row,r)=>{const d=document.createElement('div');d.className='lv';row.forEach((b,c)=>{const e=document.createElement('button');e.className='b'+(b.seen?' k-'+b.type:'')+(b.gone?' gone':'')+(glued(r)?' glue':'')+(sel&&sel[0]===r&&sel[1]===c?' sel':'');e.style.setProperty('--dx',(c-1||(r%2?1:-1))*90+'px');e.textContent=b.seen?T[b.type][0]+b.v:'';e.disabled=R.over||(aim<0&&!can(r,c));e.setAttribute('aria-label','Kat '+(12-r)+', blok '+(c+1));e.onclick=()=>{if(!busy)pick(r,c)};d.append(e)});t.append(d)});
 $('pull').disabled=!sel||R.over;$('jn').textContent='Jokerler '+S.j.length+'/5';$('tn').textContent='Tarot '+S.t.length+'/2';
 slots('js',S.j,'j',5,k=>say(J[k][0]+': '+J[k][1]));slots('ts',S.t,'t',2,(k,i)=>{if(!busy)use(k,i)});store()}
 function pick(r,c){if(aim>=0){R.slime={r,n:2};S.t.splice(aim,1);aim=-1;sel=null;say('Slime yapıştı: yeşil katlar 2 çekiş korunuyor.');return draw()}
@@ -96,15 +108,15 @@ sel=[r,c];const b=R.tower[r][c],k=cost(r,c,b,b.seen);say(boss()===2?'Sis var, se
 function use(k,i){if(R.over)return;if(k==='slime'){aim=aim<0?i:-1;say(aim<0?'Vazgeçildi.':'Slime için bir blok seç.');return draw()}
 if(k==='donus'){if(!R.last)return say('Henüz çekilmiş blok yok.');const b=R.tower[R.last[0]][R.last[1]];b.gone=false;b.seen=true;R.last=null;R.stab=Math.min(100,R.stab+12)}
 if(k==='kiris')R.stab=Math.min(100,R.stab+25);
-if(k==='rontgen'){const h=R.tower.flat().filter(b=>!b.gone&&!b.seen);for(let n=0;n<4&&h.length;n++)h.splice(rnd(h.length),1)[0].seen=true}
+if(k==='rontgen'){const h=R.tower.flatMap((w,r)=>w.filter((b,c)=>can(r,c)&&!b.seen));for(let n=0;n<4&&h.length;n++)h.splice(rnd(h.length),1)[0].seen=true}
 if(k==='tuy')R.tuy=true;
 S.t.splice(i,1);aim=-1;sel=null;say(K[k][0]+' kullanıldı.');draw()}
 $('pull').onclick=()=>{if(!sel||R.over||busy)return;busy=true;const[r,c]=sel;$('tower').children[r].children[c].classList.add('out');setTimeout(()=>{busy=false;pull(r,c)},350)};
-function pull(r,c){const b=R.tower[r][c],k=cost(r,c,b,true);
+function pull(r,c){const b=R.tower[r][c],k=cost(r,c,b,true);if(b.type==='patla')boom($('tower').children[r].children[c].getBoundingClientRect());
 R.stab=Math.max(0,R.stab-k);if(b.type==='onar')R.stab=Math.min(100,R.stab+10);
-if(c!==1)R.lean=Math.max(-9,Math.min(9,R.lean+(c-1)*2.5));
+if(c!==1)R.lean=Math.max(-5,Math.min(5,R.lean+(c-1)*1.2));
 const fail=Math.random()<risk(R.stab,r);b.gone=true;R.pulls++;R.tuy=false;sel=null;aim=-1;if(R.slime&&!--R.slime.n)R.slime=null;
-if(fail){if(!R.ins)return fall();R.ins=false;R.stab=Math.max(R.stab,25)}
+if(fail){if(!has('sigorta'))return fall();S.j=S.j.filter(x=>x!=='sigorta');const a=JSON.parse(S.snap);a[1]=a[1].filter(x=>x!=='sigorta');S.snap=JSON.stringify(a);R.stab=50;shield()}
 let v=b.v;if(b.type==='patla'){v*=2;if(has('barut'))v+=15}if(has('agir')&&b.v>=10)v+=5;if(b.type==='altin')S.coins+=has('simya')?2:1;
 let m=1+(100-R.stab)/200;if(has('sarhos')&&R.stab<40)m*=1.5;const pts=Math.round(v*m);R.score+=pts;R.calc=[v,+m.toFixed(2)];R.last=[r,c];
 say((fail?'Sigorta kuleyi tuttu! ':'')+T[b.type][1]+' '+b.v+': +'+pts+' puan, −'+k+' denge');
@@ -126,15 +138,86 @@ if(S.j.length)acts(...S.j.map((k,i)=>btn('Sat: '+J[k][0]+' +'+Math.floor(J[k][2]
 acts(btn('Sonraki aşama ➜',()=>{shut();if(big){S.ante++;S.stage=1;snap()}else S.stage++;start()},'red'),btn('↻ Yenile ('+H.fee+')',()=>{S.coins-=H.fee;H.fee=H.fee?H.fee+1:2;H.list=roll(big);draw();shop()},'green',S.coins<H.fee))}
 function menu(){store();live=false;shut();$('menu').classList.add('on');$('prof').textContent='👤 '+P().name;$('play').textContent=P().S&&P().S.lives>0?'Devam et':'Oyna'}
 $('back').onclick=()=>{if(!busy)menu()};
-$('play').onclick=()=>{$('menu').classList.remove('on');live=true;sel=null;aim=-1;const p=P();if(!p.S||p.S.lives<1){got('slime');return newRun()}S=p.S;R=p.R;say('Kaldığın yerden devam.');draw();if(R.over==='win')shop();if(R.over==='fall')fallen()};
-function profiles(){modal('Profiller','');acts(...DB.p.map((p,i)=>btn(p.name+(p.S?' (Ante '+p.S.ante+')':''),()=>{DB.cur=i;menu()},i===DB.cur?'green':'')));
+$('play').onclick=()=>{$('menu').classList.remove('on');live=true;sel=null;aim=-1;const p=P();if(!p.S||p.S.lives<1){got('slime');return newRun()}S=p.S;R=p.R;if(R.tower.length!==12){S.lives||=1;return start()}say('Kaldığın yerden devam.');draw();if(R.over==='win')shop();if(R.over==='fall')fallen()};
+function profiles(){modal('Profiller','');acts(...DB.p.map((p,i)=>btn(p.name+(p.S?' (Ante '+p.S.ante+')':''),()=>{DB.cur=i;menu()},i===DB.cur?'green':'')));$('shopb').lastChild.setAttribute('translate','no');
 const n=document.createElement('input');n.placeholder='Yeni profil adı';n.maxLength=16;n.setAttribute('aria-label','Yeni profil adı');
 acts(n,btn('Profil aç',()=>{DB.cur=DB.p.push({name:n.value.trim()||'Profil '+(DB.p.length+1),col:[]})-1;menu()},'green'),btn('Geri',shut,'red'))}
 $('prof').onclick=profiles;
 $('coll').onclick=()=>{modal('Koleksiyon','');const row=acts();[[J,'j'],[K,'t']].forEach(([D,type])=>Object.keys(D).forEach(k=>{const d=document.createElement('div');d.className='item';const own=P().col.includes(k);d.append(cardEl(own?k:null,type),own?D[k][1]:'Henüz alınmadı');row.append(d)}));acts(btn('Geri',shut,'red'))};
 // shop overlay sits above the menu when opened from it
 $('shop').style.zIndex=6;
-$('gtext').innerHTML='<ul>'+['Bir bloğa dokun, riski gör, “Bloğu çek”e bas. Puan eşiğini kule yıkılmadan geç.','Her ante 3 aşamadır; 3. aşamada doğa üstü olay vardır. Ardından büyük dükkan açılır.','2 canın var. Yıkılırsan ante başından başlarsın.','Denge 50’nin altında her çekişte yıkılma riski vardır. En üst kat çekilemez.','<b>Jokerler</b> (en çok 5) hep etkindir. <b>Tarotlar</b> (en çok 2) dokununca bir kez kullanılır.','<b>Bloklar:</b> '+Object.values(T).map(t=>t[0]+t[1]+': '+t[2]).join(' '),...Object.values(J).map(j=>'<b>'+j[0]+':</b> '+j[1]),...Object.values(K).map(j=>'<b>'+j[0]+':</b> '+j[1])].map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-$('help').onclick=()=>$('guide').classList.add('on');$('close').onclick=()=>$('guide').classList.remove('on');
+const list=x=>'<ul>'+x.map(y=>'<li>'+y+'</li>').join('')+'</ul>';
+const PAGES={'🎮 Kontroller':['<b>Blok seç:</b> Bloğa dokun veya tıkla; tahmini riski görürsün.','<b>Bloğu çek:</b> “Bloğu çek” düğmesi ya da bilgisayarda Space tuşu.','<b>Tarot kullan:</b> Sağdaki tarot kartına dokun. Slime için ardından hedef bloğu seç.','<b>Joker:</b> Kendiliğinden çalışır; dokununca açıklaması görünür.','<b>Menü:</b> Sol alttaki düğme. Oyun her hamlede kaydedilir.'],
+'📜 Oynanış':['Puan eşiğini kule yıkılmadan geç.','Bir katta ya ortadaki bloğu ya da kenardaki blokları çekebilirsin. En üst kat çekilemez.','Denge 50’nin altında her çekişte yıkılma riski vardır.','Her ante 3 aşamadır; 3. aşamada doğa üstü olay vardır, ardından büyük dükkan açılır.','2 canın var. Yıkılırsan ante başından başlarsın.','En çok 5 joker ve 2 tarot taşırsın.',...Object.values(T).map(t=>t[0]+' <b>'+t[1]+' blok:</b> '+t[2])],
+'🃏 Jokerler':'j','🔮 Tarot':'t'};
+function guide(name){const box=$('gtext');box.innerHTML='';const nav=document.createElement('div');nav.className='row';Object.keys(PAGES).forEach(n=>nav.append(btn(n,()=>guide(n),n===name?'green':'')));box.append(nav);
+const page=PAGES[name],body=document.createElement('div');box.append(body);if(typeof page!=='string'){body.innerHTML=list(page);return}
+const D=page==='j'?J:K,info=document.createElement('div'),cards=document.createElement('div');info.className='info';info.textContent='Detayını görmek için bir karta dokun.';cards.className='row';
+Object.keys(D).forEach(k=>{const d=document.createElement('div');d.className='item';d.append(cardEl(k,page,()=>{info.innerHTML='<b>'+IC[k]+' '+D[k][0]+'</b><br>'+D[k][1]+'<br><span class="price">Fiyat: '+D[k][2]+' para</span> · '+(page==='j'?'Pasif, sürekli etkili':'Tek kullanımlık');info.scrollIntoView({block:'nearest'})}));cards.append(d)});body.append(info,cards)}
+$('help').onclick=()=>{guide(Object.keys(PAGES)[0]);$('guide').classList.add('on')};$('close').onclick=()=>$('guide').classList.remove('on');
+const art=(bg,x)=>'<svg viewBox="0 0 40 40" aria-hidden="true" stroke="#221408" stroke-width="1.5" stroke-linejoin="round"><rect width="40" height="40" rx="7" fill="'+bg+'"/>'+x+'</svg>';
+const p=(d,f)=>'<path d="'+d+'" fill="'+(f||'none')+'"/>',o=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';
+Object.assign(IC,{tek:art('#3d8fc4',p('M14 13L22 7V32M13 32H30','')+o(10,28,3,'#ffe680')),
+temel:art('#7a8c99',p('M5 25h14v8H5zM21 25h14v8H21zM13 16h14v8H13z','#e4503f')),
+cambaz:art('#8a5bc4',p('M3 32H37M20 20v11M10 17l10 4 11-7','')+o(20,12,5,'#ffd9b0')),
+tefeci:art('#2f9e6b',o(15,24,9,'#ffd34d')+o(25,17,9,'#ffe680')+p('M25 12v10','')),
+simya:art('#4a3a93',p('M16 7h8M17 7v10L8 32q-1 3 3 3h18q4 0 3-3L23 17V7','#dff')+p('M12 27h16l3 7H9z','#ffd34d')),
+barut:art('#d98a1f',o(18,24,11,'#33333f')+p('M25 16l4-6q3-5 7 0','')+o(36,11,3,'#ffe680')),
+sarhos:art('#9c3050',p('M11 8h18q0 14-9 15-9-1-9-15M20 23v10M13 34h14','#ffd9e0')+p('M12 14q8 5 16 0','')),
+sigorta:art('#1e5fb4',p('M20 5l13 5q0 18-13 25Q7 28 7 10z','#9fe3ff')+p('M13 20l5 5 10-11','')),
+agir:art('#556',o(20,26,11,'#2a2a33')+p('M14 17q0-12 6-12t6 12','')),
+slime:art('#1d4a2a',p('M5 32q0-6 6-7 0-16 10-16t10 15q6 2 4 8z','#5be05b')+o(16,21,2,'#221408')+o(25,21,2,'#221408')),
+kiris:art('#6b4a2b',p('M5 8h30v7H5zM16 15h8v20h-8zM16 25L7 15M24 25l9-10','#eeb76e')),
+rontgen:art('#123',p('M4 20q16-18 32 0-16 18-32 0z','#eef')+o(20,20,7,'#3d8fc4')+o(20,20,3,'#000')),
+donus:art('#2f7fd1','<path d="M10 24a11 11 0 1 0 3-12" stroke="#fff" stroke-width="4" fill="none"/>'+p('M7 5v12h12z','#fff')),
+tuy:art('#c96f8f',p('M9 33Q10 12 32 6q2 20-20 24','#fff')+p('M9 33L26 13',''))});
+function boom(q){const x=q.left+q.width/2,y=q.top+q.height/2;for(let i=0;i<14;i++){const e=document.createElement('span');e.className='p';e.textContent=['💥','🔥','✨','🟧'][i%4];e.style.cssText='left:'+x+'px;top:'+y+'px;--x:'+(Math.cos(i)*130)+'px;--y:'+(Math.sin(i)*130)+'px';document.body.append(e);setTimeout(()=>e.remove(),800)}}
+function shield(){const e=document.createElement('div');e.id='shield';e.innerHTML=IC.sigorta;document.body.append(e);setTimeout(()=>e.remove(),1800)}
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const crt=document.createElement('div');crt.id='crt';document.body.append(crt);const fx=v=>document.documentElement.style.setProperty('--crt',v/100);let level=get('dzcrt')??50;fx(level);
+$('set').onclick=()=>{modal('Ayarlar','<p>Eski TV efekti (0 = kapalı)</p><input type="range" id="crtr" min="0" max="100" aria-label="CRT" value="'+level+'">');$('crtr').oninput=e=>{level=e.target.value;fx(level);put('dzcrt',level)};acts(btn('Geri',shut,'red'))};
+const EN=get('dzlang')==='en';$('lang').textContent=EN?'🌐 English':'🌐 Türkçe';$('lang').onclick=()=>{put('dzlang',EN?'tr':'en');location.reload()};
+if(EN){document.documentElement.lang='en';document.title='Unstable';
+const set=(D,v,i=0)=>Object.keys(D).forEach((k,n)=>{D[k][i]=v[n][0];D[k][i+1]=v[n][1]});
+set(T,[['Plain','Just points.'],['Gold','+1 coin.'],['Explosive','Double points, 8 extra stability loss.'],['Sticky','Halves stability loss.'],['Repair','Restores 10 stability.']],1);
+set(J,[['Single Digit','Single-digit blocks cut loss by twice their value in percent.'],['Foundation Master','30% less loss on the bottom 3 levels.'],['Acrobat','25% less loss below 40 stability.'],['Moneylender','Double stage reward.'],['Alchemist','Gold blocks give 2 coins.'],['Gunpowder','Explosive blocks +15 points.'],['Drunk Balance','1.5x points below 40 stability.'],['Insurance','Stops one collapse, sets stability to 50, costs no life. Then removed.'],['Heavyweight','Blocks 10 and up give +5 points.']]);
+set(K,[['Slime Bomb','Glues a level and its neighbours for 2 pulls: 60% less shaking, no collapse.'],['Support Beam','+25 stability.'],['X-Ray','Reveals 4 hidden blocks.'],['Take Back','Puts the last block back, +12 stability.'],['Feather','Next pull costs no stability.']]);
+set(B,[['Wind','+3 loss per pull.'],['Quake','+10 loss every 3rd pull.'],['Fog','Risk estimate hidden.']]);
+Object.keys(PAGES).forEach(k=>delete PAGES[k]);Object.assign(PAGES,{'🎮 Controls':['Tap a block to see the risk.','Press the pull button, or Space on a computer.','Tap a tarot card to use it.','Jokers work automatically.'],'📜 How to play':['Reach the target before the tower falls.','On each level pull either the middle or the sides. The top level is locked.','Below 50 stability the tower can collapse at any pull.','3 stages per ante; the 3rd has a supernatural event.','You have 2 lives. Losing one restarts the ante.'],'🃏 Jokers':'j','🔮 Tarot':'t'});
+const W={'DENGESİZ':'UNSTABLE','Devam et':'Continue','Oyna':'Play','Koleksiyon':'Collection','Ayarlar':'Settings','Çıkış':'Exit','Menü':'Menu','En az':'Target','Puan':'Score','puan':'points','Denge':'Stability','denge':'stability','Can':'Lives','Para':'Coins','para':'coins','Aşama':'Stage','aşama':'stage','Jokerler':'Jokers','Bloğu çek':'Pull block','boş':'empty','Bir blok seç. Alttakiler daha risklidir.':'Pick a block. Lower ones are riskier.','Tahmini':'Estimate','risk %':'risk %','Sis var, sezgine güven.':'Fog: trust your gut.','Kaldığın yerden devam.':'Welcome back.','Vazgeçildi.':'Cancelled.','Slime için bir blok seç.':'Pick a block for the slime.','Slime yapıştı: yeşil katlar 2 çekiş korunuyor.':'Slimed: protected for 2 pulls.','Henüz çekilmiş blok yok.':'No block pulled yet.','kullanıldı.':'used.','Sigorta kuleyi tuttu!':'Insurance saved the tower!','Blok kalmadı, yeni kule kuruldu.':'No blocks left, new tower.','Kule yıkıldı!':'The tower fell!','Kule yıkıldı':'The tower fell','Bir can gitti.':'You lost a life.','baştan başlıyor.':'restarts.','Tekrar dene':'Try again','Oyun bitti':'Game over','aşamada devrildin.':'stage: you fell.','Yeni oyun':'New game','BÜYÜK DÜKKAN':'BIG SHOP','DÜKKAN':'SHOP','Kasanda':'You have','Slot dolu':'Slots full','Satın al':'Buy','Satıldı':'Sold','Sat:':'Sell:','Sonraki aşama ➜':'Next stage ➜','Yenile':'Reroll','Profiller':'Profiles','Profil':'Profile','Profil aç':'Create profile','Yeni profil adı':'New profile name','Geri':'Back','Henüz alınmadı':'Not bought yet','Rehber':'Guide','Kapat':'Close','Detayını görmek için bir karta dokun.':'Tap a card for details.','Fiyat:':'Price:','Pasif, sürekli etkili':'Passive','Tek kullanımlık':'Single use','Eski TV efekti (0 = kapalı)':'Old TV effect (0 = off)','Telefonunu yan çevir ↻':'Rotate your phone ↻'};
+Object.values(T).forEach(t=>{});
+const re=new RegExp('(?<!\\p{L})('+Object.keys(W).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?!\\p{L})','gu');
+const tr=()=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,[translate=no]'))continue;const v=n.data.replace(re,m=>W[m]);if(v!==n.data)n.data=v}document.querySelectorAll('input[placeholder]').forEach(i=>{if(W[i.placeholder])i.placeholder=W[i.placeholder]})};
+new MutationObserver(tr).observe(document.body,{subtree:true,childList:true,characterData:true});tr()}
+let ac,gain,step=0,next=0,vol=get('dzvol')??40;
+const chords=[45,45,41,40,45,45,41,40,38,38,45,45,41,43,40,40],mel=[0,1,2,3,0,1,2,3,4,4,0,1,2,6,3,7];
+const riffs=[[69,0,72,69,0,76,75,76],[81,0,76,0,72,74,75,76],[77,0,76,72,0,69,72,0],[76,0,71,0,68,71,74,0],[74,0,77,74,0,81,80,81],[81,0,84,0,83,81,79,76],[77,81,84,0,83,0,79,0],[80,0,83,0,86,0,88,88]];
+function note(m,t,len,type,v){const os=ac.createOscillator(),g=ac.createGain();os.type=type;os.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);os.connect(g);g.connect(gain);os.start(t);os.stop(t+len)}
+let bpm=132;
+function tempo(){if(!live||!R||R.over||$('menu').classList.contains('on'))return 132;let x=Math.max(0,60-R.stab)*.8;if(sel&&boss()!==2){const[r,c]=sel,b=R.tower[r][c],k=cost(r,c,b,b.seen);x+=Math.max(0,k-7)*5+risk(R.stab-k,r)*90}return 132+Math.min(64,x)}
+function tick(){if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.2){const i=step%16,bar=Math.floor(step/16)%16,root=chords[bar];if(i%4===0)note(33,next,.13,'sine',.9);if(i%8===4){note(62,next,.07,'square',.14);note(98,next,.05,'square',.08)}if(i%2===1||bar>7)note(i%4===3?108:103,next,.02,'square',.035);if(i%2===0){note(root+[0,0,12,0,0,12,7,10][i/2],next,.14,'sawtooth',.2);const m=riffs[mel[bar]][i/2];if(m)note(m,next,.2,'square',.085)}if(bar===15&&i>11)note(84+(i-12)*4,next,.15,'triangle',.2);step++;bpm+=(tempo()-bpm)*.15;next+=60/bpm/4}}
+function music(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();gain=ac.createGain();gain.gain.value=vol/200;gain.connect(ac.destination);setInterval(tick,50)}if(ac.state!=='running'&&!document.hidden)ac.resume()}
+addEventListener('pointerdown',music);addEventListener('keydown',music);addEventListener('click',music);
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+const settings=$('set').onclick;$('set').onclick=()=>{settings();const d=document.createElement('div');d.innerHTML='<p>'+(EN?'Music (0 = off)':'Müzik (0 = kapalı)')+'</p><input type="range" min="0" max="100" style="width:100%" aria-label="music" value="'+vol+'">';d.lastChild.oninput=e=>{vol=e.target.value;put('dzvol',vol);music();if(gain)gain.gain.value=vol/200};$('shopb').insertBefore(d,$('shopb').lastChild)};
+let fxv=get('dzfx')??70;
+// notalar: [midi, gecikme, süre, dalga, kayacağı midi]
+const SFX={altin:[[88,0,.1,'square'],[93,.08,.3,'square']],yapis:[[52,0,.3,'sine',36],[40,.15,.25,'sine',55]],onar:[[72,0,.15,'triangle'],[76,.1,.15,'triangle'],[79,.2,.35,'triangle']],patla:[[48,0,.5,'sawtooth',24]],
+slime:[[36,0,.25,'sine',60],[55,.2,.3,'sine',38],[48,.4,.3,'sine',62]],kiris:[[50,0,.08,'square'],[45,.14,.08,'square'],[57,.28,.2,'triangle']],rontgen:[[60,0,.6,'sine',96]],donus:[[79,0,.35,'triangle',55],[55,.3,.3,'triangle',74]],tuy:[[84,0,.2,'sine'],[88,.12,.2,'sine'],[91,.24,.5,'sine']],
+tek:[[81,0,.1,'square'],[81,.12,.15,'square']],temel:[[43,0,.2,'triangle'],[50,.12,.3,'triangle']],cambaz:[[67,0,.25,'sine',79],[79,.22,.25,'sine',72]],tefeci:[[88,0,.08,'square'],[91,.07,.08,'square'],[95,.14,.25,'square']],simya:[[70,0,.15,'sine'],[77,.1,.15,'sine'],[89,.2,.4,'sine']],barut:[[72,0,.3,'sawtooth',36]],sarhos:[[65,0,.3,'triangle',68],[68,.25,.4,'triangle',61]],sigorta:[[60,0,.2,'square'],[67,.15,.2,'square'],[72,.3,.8,'square'],[76,.3,.8,'triangle']],agir:[[40,0,.4,'sine',28]]};
+function play(k,wait=0){music();if(!ac||!SFX[k]||fxv==0)return;const t0=ac.currentTime+wait;SFX[k].forEach(([m,d,len,type,to])=>{const os=ac.createOscillator(),g=ac.createGain(),t=t0+d,hz=x=>440*2**((x-69)/12);os.type=type;os.frequency.setValueAtTime(hz(m),t);if(to)os.frequency.exponentialRampToValueAtTime(hz(to),t+len);g.gain.setValueAtTime(fxv/(type==='square'||type==='sawtooth'?700:300),t);g.gain.exponentialRampToValueAtTime(.001,t+len);os.connect(g);g.connect(ac.destination);os.start(t);os.stop(t+len)});if(k==='patla'){const n=ac.createBufferSource(),buf=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate),a=buf.getChannelData(0),g=ac.createGain();for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length)**2;n.buffer=buf;g.gain.value=fxv/170;n.connect(g);g.connect(ac.destination);n.start(t0)}}
+const pull0=pull;pull=(r,c)=>{const b=R.tower[r][c],j=[...S.j];pull0(r,c);play(b.type);const low=R.stab<40;const hit=j.find(k=>(k==='tek'&&b.v<10)||(k==='temel'&&r>8)||(k==='agir'&&b.v>=10)||(k==='barut'&&b.type==='patla')||(k==='simya'&&b.type==='altin')||((k==='cambaz'||k==='sarhos')&&low));if(hit)play(hit,.45)};
+const use0=use;use=(k,i)=>{const n=S.t.length;use0(k,i);if(S.t.length<n)play(k)};
+const pick0=pick;pick=(r,c)=>{const n=S.t.length;pick0(r,c);if(S.t.length<n)play('slime')};
+const win0=win;win=()=>{const t=has('tefeci');win0();if(t)play('tefeci',.6)};
+const shield0=shield;shield=()=>{shield0();play('sigorta')};
+const card0=cardEl;cardEl=(k,type,fn)=>card0(k,type,fn&&(()=>{if(type==='j')play(k);fn()}));
+const settings2=$('set').onclick;$('set').onclick=()=>{settings2();const d=document.createElement('div');d.innerHTML='<p>'+(EN?'Sound effects (0 = off)':'Ses efektleri (0 = kapalı)')+'</p><input type="range" min="0" max="100" style="width:100%" aria-label="sfx" value="'+fxv+'">';d.lastChild.oninput=e=>{fxv=e.target.value;put('dzfx',fxv)};d.lastChild.onchange=()=>play('altin');$('shopb').insertBefore(d,$('shopb').lastChild)};
 menu();
+document.head.insertAdjacentHTML('beforeend','<style>.ov{opacity:0;transition:opacity .3s,display .3s allow-discrete}.ov.on,#turn{opacity:1}@starting-style{.ov.on{opacity:0}}.box{animation:slide .4s cubic-bezier(.3,1.4,.5,1)}@keyframes slide{from{transform:translateX(70px) scale(.9);opacity:0}}#wipe{position:fixed;inset:0;z-index:29;display:flex;flex-direction:column}#wipe i{flex:1;background:linear-gradient(#eeb76e,#c9863f);border-bottom:3px solid #6b4216;animation:wipe .8s cubic-bezier(.7,0,.3,1) both}@keyframes wipe{0%{transform:translateX(-101%)}40%,60%{transform:none}100%{transform:translateX(101%)}}#splash{z-index:10;background:#10262b;cursor:pointer}#splash button{font-size:20px;padding:18px 28px;animation:warn .7s infinite alternate}</style>');
+function wipe(fn){if($('wipe'))return;const w=document.createElement('div');w.id='wipe';for(let i=0;i<8;i++){const b=document.createElement('i');b.style.animationDelay=(i%2)*.06+'s';w.append(b)}document.body.append(w);play('kiris',.1);setTimeout(fn,420);setTimeout(()=>w.remove(),900)}
+const menu0=menu;menu=()=>wipe(menu0);
+const go=$('play').onclick;$('play').onclick=()=>wipe(go);
+const splash=document.createElement('div');splash.id='splash';splash.className='ov on';splash.innerHTML='<button>'+(EN?'\u25b6 Tap to start':'\u25b6 Ba\u015flamak i\u00e7in dokun')+'</button>';document.body.append(splash);splash.onclick=()=>{music();splash.classList.remove('on');setTimeout(()=>splash.remove(),400)};
+const space=e=>{if(e.code!=='Space'||e.target.tagName==='INPUT'||document.querySelector('.ov.on'))return;e.preventDefault();if(e.type==='keydown'&&!e.repeat)$('pull').click()};addEventListener('keydown',space);addEventListener('keyup',space);
 </script></body></html>
