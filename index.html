@@ -74,7 +74,7 @@ const B=[['Rüzgâr','Her çekiş +3 kayıp.'],['Deprem','Her 3. çekiş +10 kay
 let S,R,sel=null,aim=-1;
 function block(){let x=rnd(97),type='normal';for(const k in T){x-=T[k][3];if(x<0){type=k;break}}return{type,v:3+rnd(12),seen:false,gone:false}}
 const build=()=>[...Array(10)].map(()=>[block(),block(),block()]);
-const has=k=>S.j.includes(k),boss=()=>S.stage===3?(S.ante-1)%3:-1;
+const has=k=>S.j.includes(k),boss=()=>{if(S.stage!==3||(R&&R.calm>0))return -1;if(S.ba!==S.ante){let n;do n=rnd(B.length);while(n===S.bn);S.ba=S.ante;S.bn=n}return S.bn};
 const snap=()=>S.snap=JSON.stringify([S.coins,S.j,S.t]);
 function newRun(){S={ante:1,stage:1,lives:2,coins:3,j:[],t:['slime']};snap();start()}
 function start(){R={score:0,stab:100,pulls:0,last:null,slime:null,tuy:false,over:false,lean:0,calc:null,ins:has('sigorta'),target:Math.round(40*(1+.45*(S.ante-1))*[1,1.35,1.7][S.stage-1]),tower:build()};sel=null;aim=-1;say('Bir blok seç. Alttakiler daha risklidir.');draw()}
@@ -82,7 +82,7 @@ const left=r=>R.tower[r].filter(b=>!b.gone).length;
 const can=(r,c)=>{const w=R.tower[r];return r>0&&!w[c].gone&&(c===1?!w[0].gone&&!w[2].gone:!w[1].gone)};
 const glued=r=>R.slime&&Math.abs(R.slime.r-r)<=1;
 function cost(r,c,b,known){let k=4+r*.65;if(left(r)<3)k+=3;if(c===1)k+=5;
-if(boss()===0)k+=3;if(boss()===1&&(R.pulls+1)%3===0)k+=10;
+if(boss()===0)k+=3;if(boss()===1&&(R.pulls+1)%3===0)k+=10;if(boss()===3&&c!==1)k+=4;if(boss()===5)k+=Math.min(6,R.pulls*.7);
 if(known){if(b.type==='patla')k+=8;if(b.type==='yapis')k*=.5;if(has('tek')&&b.v<10)k*=1-b.v*.02}
 if(has('temel')&&r>6)k*=.7;if(has('cambaz')&&R.stab<40)k*=.75;if(glued(r))k*=.4;return R.tuy?0:Math.round(k)}
 const risk=(s,r)=>glued(r)?0:s<=0?1:s<50?(50-s)/140:0;
@@ -99,26 +99,26 @@ $('target').textContent=R.target;$('score').textContent=R.score;$('sb').style.cs
 $('cv').textContent=R.calc?R.calc[0]:0;$('cm').textContent=R.calc?R.calc[1]:1;
 $('stabt').innerHTML='Denge <b>'+R.stab+'</b><div class="bar"><i style="width:'+R.stab+'%;background:var(--'+(R.stab<50?'bad':'good')+')"></i></div>';
 $('res').innerHTML=[['Can',S.lives],['Para',S.coins],['Ante',S.ante],['Aşama',S.stage+'/3']].map(a=>'<div class="box2">'+a[0]+'<br><b>'+a[1]+'</b></div>').join('');
-const t=$('tower');t.className='';t.innerHTML='';const heavy=R.tower.reduce((n,w,r)=>n+((w[2].gone?0:1)-(w[0].gone?0:1))*(r<5?1:-1),0);t.style.transform='rotate('+Math.max(-5,Math.min(5,heavy*1.2))+'deg)';
-R.tower.forEach((row,r)=>{const d=document.createElement('div');d.className='lv';row.forEach((b,c)=>{const e=document.createElement('button');e.className='b'+(b.seen?' k-'+b.type:'')+(b.gone?' gone':'')+(glued(r)?' glue':'')+(sel&&sel[0]===r&&sel[1]===c?' sel':'');e.style.setProperty('--dx',(c-1||(r%2?1:-1))*90+'px');e.textContent=b.seen?T[b.type][0]+b.v:'';e.disabled=R.over||(aim<0&&!can(r,c));e.setAttribute('aria-label','Kat '+(10-r)+', blok '+(c+1));e.onclick=()=>{if(!busy)pick(r,c)};d.append(e)});t.append(d)});
+const t=$('tower');t.className='';t.innerHTML='';const heavy=R.tower.reduce((n,w,r)=>n+((w[2].gone?0:1)-(w[0].gone?0:1))*(r<5?0:-1),0);t.style.transform='rotate('+Math.max(-5,Math.min(5,heavy*1.2))+'deg)';
+R.tower.forEach((row,r)=>{const d=document.createElement('div');d.className='lv';row.forEach((b,c)=>{const e=document.createElement('button');e.className='b'+(b.seen&&boss()!==6?' k-'+b.type:'')+(b.gone?' gone':'')+(glued(r)?' glue':'')+(sel&&sel[0]===r&&sel[1]===c?' sel':'');e.style.setProperty('--dx',(c-1||(r%2?1:-1))*90+'px');e.textContent=b.seen&&boss()!==6?T[b.type][0]+b.v:'';e.disabled=R.over||(aim<0&&!can(r,c));e.setAttribute('aria-label','Kat '+(10-r)+', blok '+(c+1));e.onclick=()=>{if(!busy)pick(r,c)};d.append(e)});t.append(d)});
 $('pull').disabled=!sel||R.over;$('jn').textContent='Jokerler '+S.j.length+'/5';$('tn').textContent='Tarot '+S.t.length+'/2';
 slots('js',S.j,'j',5,k=>say(J[k][0]+': '+J[k][1]));slots('ts',S.t,'t',2,(k,i)=>{if(!busy)use(k,i)});store()}
-function pick(r,c){if(aim>=0){R.slime={r,n:2};S.t.splice(aim,1);aim=-1;sel=null;say('Slime yapıştı: yeşil katlar 2 çekiş korunuyor.');return draw()}
+function pick(r,c){if(aim>=0){R.slime={r,n:3};S.t.splice(aim,1);aim=-1;sel=null;say('Slime yapıştı: yeşil katlar korunuyor.');return draw()}
 sel=[r,c];const b=R.tower[r][c],k=cost(r,c,b,b.seen);say(boss()===2?'Sis var, sezgine güven.':(b.seen?'':'Tahmini: ')+'−'+k+' denge, risk %'+Math.round(risk(R.stab-k,r)*100)+(c===1?(EN?' · middle: 2x points':' · orta: 2 kat puan'):''));draw()}
 function use(k,i){if(R.over)return;if(k==='slime'){aim=aim<0?i:-1;say(aim<0?'Vazgeçildi.':'Slime için bir blok seç.');return draw()}
-if(k==='donus'){if(!R.last)return say('Henüz çekilmiş blok yok.');const b=R.tower[R.last[0]][R.last[1]];b.gone=false;b.seen=true;R.last=null;R.stab=Math.min(100,R.stab+12)}
-if(k==='kiris')R.stab=Math.min(100,R.stab+25);
-if(k==='rontgen'){const h=R.tower.flatMap((w,r)=>w.filter((b,c)=>can(r,c)&&!b.seen));for(let n=0;n<4&&h.length;n++)h.splice(rnd(h.length),1)[0].seen=true}
-if(k==='tuy')R.tuy=true;
+if(k==='donus'){if(!R.last)return say('Henüz çekilmiş blok yok.');const b=R.tower[R.last[0]][R.last[1]];b.gone=false;b.seen=true;R.last=null;R.stab=Math.min(100,R.stab+20)}
+if(k==='kiris')R.stab=Math.min(100,R.stab+40);
+if(k==='rontgen'){const h=R.tower.flatMap((w,r)=>w.filter((b,c)=>can(r,c)&&!b.seen));for(let n=0;n<6&&h.length;n++)h.splice(rnd(h.length),1)[0].seen=true}
+if(k==='tuy')R.tuy=2;if(k==='ag')R.web=3;if(k==='yildiz')R.star=true;if(k==='kum')R.calm=3;
 S.t.splice(i,1);aim=-1;sel=null;say(K[k][0]+' kullanıldı.');draw()}
 $('pull').onclick=()=>{if(!sel||R.over||busy)return;busy=true;const[r,c]=sel;$('tower').children[r].children[c].classList.add('out');setTimeout(()=>{busy=false;pull(r,c)},350)};
 function pull(r,c){const b=R.tower[r][c],k=cost(r,c,b,true);if(b.type==='patla')boom($('tower').children[r].children[c].getBoundingClientRect());
 R.stab=Math.max(0,R.stab-k);if(b.type==='onar')R.stab=Math.min(100,R.stab+10);
 if(c!==1)R.lean=Math.max(-5,Math.min(5,R.lean+(c-1)*1.2));
-const fail=Math.random()<risk(R.stab,r);b.gone=true;R.pulls++;R.tuy=false;sel=null;aim=-1;if(R.slime&&!--R.slime.n)R.slime=null;
+const safe=R.web>0;if(safe){R.web--;R.stab=Math.max(25,R.stab)}const fail=!safe&&Math.random()<risk(R.stab,r);b.gone=true;R.pulls++;R.tuy=Math.max(0,R.tuy-1);sel=null;aim=-1;if(R.slime&&!--R.slime.n)R.slime=null;
 if(fail){if(!has('sigorta'))return fall();S.j=S.j.filter(x=>x!=='sigorta');const a=JSON.parse(S.snap);a[1]=a[1].filter(x=>x!=='sigorta');S.snap=JSON.stringify(a);R.stab=50;shield()}
-let v=b.v;if(b.type==='patla'){v*=2;if(has('barut'))v+=15}if(has('agir')&&b.v>=10)v+=5;if(b.type==='altin')S.coins+=has('simya')?2:1;
-let m=1+(100-R.stab)/200;if(has('sarhos')&&R.stab<40)m*=1.5;if(c===1)m*=2;const pts=Math.round(v*m);R.score+=pts;R.calc=[v,+m.toFixed(2)];R.last=[r,c];
+let v=b.v;if(b.type==='patla'){v*=2;if(has('barut'))v+=30}if(has('agir')&&b.v>=10)v*=1.6;if(b.type==='altin')S.coins+=has('simya')?3:1;
+let m=1+(100-R.stab)/200;if(c===1)m*=has('orta')?3:has('kenar')?1:2;if(has('cesur'))m*=1.4;if(has('keskin'))m*=.8;if(has('sigorta'))m*=.9;if(has('simya')&&b.type!=='altin')m*=.9;if(R.star){m*=3;R.star=false}if(boss()===4)m*=.8;if(R.calm>0)R.calm--;const pts=Math.round(v*m);R.score+=pts;R.calc=[v,+m.toFixed(2)];R.last=[r,c];
 say((fail?'Sigorta kuleyi tuttu! ':'')+T[b.type][1]+' '+b.v+': +'+pts+' puan, −'+k+' denge');
 if(R.score>=R.target)return win();
 if(!R.tower.some((w,i)=>w.some((_,j)=>can(i,j)))){R.over='out';draw();return empty()}draw()}
@@ -185,7 +185,7 @@ set(J,[['Single Digit','Single-digit blocks cut loss by twice their value in per
 set(K,[['Slime Bomb','Glues a level and its neighbours for 2 pulls: 60% less shaking, no collapse.'],['Support Beam','+25 stability.'],['X-Ray','Reveals 4 hidden blocks.'],['Take Back','Puts the last block back, +12 stability.'],['Feather','Next pull costs no stability.']]);
 set(B,[['Wind','+3 loss per pull.'],['Quake','+10 loss every 3rd pull.'],['Fog','Risk estimate hidden.']]);
 Object.keys(PAGES).forEach(k=>delete PAGES[k]);Object.assign(PAGES,{'🎮 Controls':['Tap a block to see the risk.','Press the pull button, or Space on a computer.','Tap a tarot card to use it.','Jokers work automatically.'],'📜 How to play':['Reach the target before the tower falls.','On each level pull either the middle or the sides. The top level is locked.','Below 50 stability the tower can collapse at any pull.','3 stages per ante; the 3rd has a supernatural event.','You have 2 lives. Losing one restarts the ante.','Middle blocks give 2x points but cost 5 more stability and lock the sides.','If no block can be pulled, the ante restarts with no life lost.'],'🃏 Jokers':'j','🔮 Tarot':'t'});
-const W={'DENGESİZ':'UNSTABLE','Devam et':'Continue','Oyna':'Play','Koleksiyon':'Collection','Ayarlar':'Settings','Çıkış':'Exit','Menü':'Menu','En az':'Target','Puan':'Score','puan':'points','Denge':'Stability','denge':'stability','Can':'Lives','Para':'Coins','para':'coins','Aşama':'Stage','aşama':'stage','Jokerler':'Jokers','Bloğu çek':'Pull block','boş':'empty','Bir blok seç. Alttakiler daha risklidir.':'Pick a block. Lower ones are riskier.','Tahmini':'Estimate','risk %':'risk %','Sis var, sezgine güven.':'Fog: trust your gut.','Kaldığın yerden devam.':'Welcome back.','Vazgeçildi.':'Cancelled.','Slime için bir blok seç.':'Pick a block for the slime.','Slime yapıştı: yeşil katlar 2 çekiş korunuyor.':'Slimed: protected for 2 pulls.','Henüz çekilmiş blok yok.':'No block pulled yet.','kullanıldı.':'used.','Sigorta kuleyi tuttu!':'Insurance saved the tower!','Blok kalmadı, yeni kule kuruldu.':'No blocks left, new tower.','Kule yıkıldı!':'The tower fell!','Kule yıkıldı':'The tower fell','Bir can gitti.':'You lost a life.','baştan başlıyor.':'restarts.','Tekrar dene':'Try again','Oyun bitti':'Game over','aşamada devrildin.':'stage: you fell.','Yeni oyun':'New game','BÜYÜK DÜKKAN':'BIG SHOP','DÜKKAN':'SHOP','Kasanda':'You have','Slot dolu':'Slots full','Satın al':'Buy','Satıldı':'Sold','Sat:':'Sell:','Sonraki aşama ➜':'Next stage ➜','Yenile':'Reroll','Profiller':'Profiles','Profil':'Profile','Profil aç':'Create profile','Yeni profil adı':'New profile name','Geri':'Back','Henüz alınmadı':'Not bought yet','Rehber':'Guide','Kapat':'Close','Detayını görmek için bir karta dokun.':'Tap a card for details.','Fiyat:':'Price:','Pasif, sürekli etkili':'Passive','Tek kullanımlık':'Single use','Eski TV efekti (0 = kapalı)':'Old TV effect (0 = off)','Telefonunu yan çevir ↻':'Rotate your phone ↻'};
+const W={'DENGESİZ':'UNSTABLE','Devam et':'Continue','Oyna':'Play','Koleksiyon':'Collection','Ayarlar':'Settings','Çıkış':'Exit','Menü':'Menu','En az':'Target','Puan':'Score','puan':'points','Denge':'Stability','denge':'stability','Can':'Lives','Para':'Coins','para':'coins','Aşama':'Stage','aşama':'stage','Jokerler':'Jokers','Bloğu çek':'Pull block','boş':'empty','Bir blok seç. Alttakiler daha risklidir.':'Pick a block. Lower ones are riskier.','Tahmini':'Estimate','risk %':'risk %','Sis var, sezgine güven.':'Fog: trust your gut.','Kaldığın yerden devam.':'Welcome back.','Vazgeçildi.':'Cancelled.','Slime için bir blok seç.':'Pick a block for the slime.','Slime yapıştı: yeşil katlar korunuyor.':'Slimed: levels protected.','Henüz çekilmiş blok yok.':'No block pulled yet.','kullanıldı.':'used.','Sigorta kuleyi tuttu!':'Insurance saved the tower!','Blok kalmadı, yeni kule kuruldu.':'No blocks left, new tower.','Kule yıkıldı!':'The tower fell!','Kule yıkıldı':'The tower fell','Bir can gitti.':'You lost a life.','baştan başlıyor.':'restarts.','Tekrar dene':'Try again','Oyun bitti':'Game over','aşamada devrildin.':'stage: you fell.','Yeni oyun':'New game','BÜYÜK DÜKKAN':'BIG SHOP','DÜKKAN':'SHOP','Kasanda':'You have','Slot dolu':'Slots full','Satın al':'Buy','Satıldı':'Sold','Sat:':'Sell:','Sonraki aşama ➜':'Next stage ➜','Yenile':'Reroll','Profiller':'Profiles','Profil':'Profile','Profil aç':'Create profile','Yeni profil adı':'New profile name','Geri':'Back','Henüz alınmadı':'Not bought yet','Rehber':'Guide','Kapat':'Close','Detayını görmek için bir karta dokun.':'Tap a card for details.','Fiyat:':'Price:','Pasif, sürekli etkili':'Passive','Tek kullanımlık':'Single use','Eski TV efekti (0 = kapalı)':'Old TV effect (0 = off)','Telefonunu yan çevir ↻':'Rotate your phone ↻'};
 Object.values(T).forEach(t=>{});
 const re=new RegExp('(?<!\\p{L})('+Object.keys(W).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?!\\p{L})','gu');
 const tr=()=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,[translate=no]'))continue;const v=n.data.replace(re,m=>W[m]);if(v!==n.data)n.data=v}document.querySelectorAll('input[placeholder]').forEach(i=>{if(W[i.placeholder])i.placeholder=W[i.placeholder]})};
@@ -224,6 +224,60 @@ const splash=document.createElement('div');splash.id='splash';splash.className='
 function holes(){let d='M0 0H'+innerWidth+'V'+innerHeight+'H0Z';document.querySelectorAll('button,input').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||getComputedStyle(e).visibility==='hidden')return;const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(t&&e.contains(t))d+='M'+(r.x-1)+' '+(r.y-1)+'h'+(r.width+2)+'v'+(r.height+5)+'h'+(-r.width-2)+'Z'});const v='path(evenodd, "'+d+'")';if(crt.style.clipPath!==v)crt.style.clipPath=v}
 setInterval(holes,60);
 $('exit').onclick=()=>{location.href='https://kerfuromega.com'};
+// Yeni boss'lar
+B.push(...(EN?[['Frost','Side blocks cost 4 more stability.'],['Rain','20% fewer points.'],['Fire','Every pull heats up: loss keeps growing.'],['Darkness','Revealed blocks cannot be seen.']]:[['Buz','Kenar bloklar 4 fazla denge götürür.'],['Yağmur','Puanlar %20 az.'],['Yangın','Her çekişte kule ısınır, denge kaybı giderek artar.'],['Karanlık','Açılan bloklar görünmez.']]));
+document.head.insertAdjacentHTML('beforeend',`<style>
+button{box-shadow:0 3px 0 #0006,0 6px 10px #0006}
+#bub{position:fixed;left:0;top:0;width:50vw;height:50vh;transform:scale(2);transform-origin:0 0;z-index:-1;pointer-events:none;filter:url(#goo);opacity:.32}
+#bub i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d6fbff,#4fc3cf 35%,#2a8d9c);animation:bob ease-in-out infinite alternate}@keyframes bob{to{transform:translate(var(--x),var(--y)) scale(1.3)}}
+#fx{position:fixed;inset:0;z-index:3;pointer-events:none}
+#fx.b0{background:repeating-linear-gradient(172deg,#0000 0 46px,#dff6ff30 47px 49px,#0000 50px 83px);background-size:600px 100%;animation:gust .7s linear infinite}@keyframes gust{to{background-position:600px 0}}
+#fx.b1{background:#000;animation:lights 3.2s infinite}@keyframes lights{0%,40%,48%,56%,100%{opacity:0}44%{opacity:.55}52%{opacity:.35}}
+main.quake{animation:quake 1.6s infinite}@keyframes quake{0%,55%,100%{transform:none}60%,75%,90%{transform:translate(-4px,2px)}67%,82%{transform:translate(4px,-2px)}}
+#fx.b2{background:radial-gradient(ellipse 40% 30% at 30% 60%,#fff6,#0000),radial-gradient(ellipse 45% 35% at 70% 40%,#fff5,#0000);animation:mist 7s ease-in-out infinite alternate}@keyframes mist{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+#fx.b3{box-shadow:inset 0 0 80px 25px #bfeaffaa}
+#fx.b4{background:repeating-linear-gradient(100deg,#0000 0 17px,#bcdcff40 18px 19px,#0000 20px 31px);background-size:200px 200px;animation:rain .35s linear infinite}@keyframes rain{to{background-position:-40px 200px}}
+#fx.b5{background:linear-gradient(0deg,#ff6a00aa,#ff6a0022 30%,#0000 55%);animation:flame .5s ease-in-out infinite alternate}@keyframes flame{to{opacity:.55}}
+#fx.b6{background:radial-gradient(circle at 50% 55%,#0000 18%,#000d 60%)}
+@media(prefers-reduced-motion:reduce){#fx,main.quake,#bub i{animation:none!important}#fx.b1{opacity:.2}}
+</style>`);
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8"/></filter></svg><div id="bub"></div><div id="fx"></div>');
+for(let i=0;i<14;i++){const e=document.createElement('i'),d=30+rnd(60);e.style.cssText='width:'+d+'px;height:'+d+'px;left:'+rnd(95)+'%;top:'+rnd(90)+'%;--x:'+(rnd(160)-80)+'px;--y:'+(rnd(120)-60)+'px;animation-duration:'+(5+rnd(7))+'s;animation-delay:-'+rnd(8)+'s';$('bub').append(e)}
+Object.assign(SFX,{buz:[[103,0,.08,'triangle'],[108,.12,.2,'sine']],ates:[[40,0,.04,'square'],[52,.09,.03,'square'],[35,.22,.05,'square']],kalp:[[31,0,.18,'sine'],[29,.25,.22,'sine']]});
+// sürekli ortam sesi: [filtre, frekans, Q, seviye]
+const AMB={0:['bandpass',500,7,.9],1:['lowpass',90,1,1.6],2:['lowpass',300,1,.15],4:['highpass',2500,1,.12]};
+let amb=null,shown=-1,tickN=0;
+function ambience(n){if(amb){amb.stop.forEach(x=>x.stop());amb=null}const c=AMB[n];if(!c||!ac)return;const src=ac.createBufferSource(),buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),a=buf.getChannelData(0),f=ac.createBiquadFilter(),g=ac.createGain();for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;src.buffer=buf;src.loop=true;f.type=c[0];f.frequency.value=c[1];f.Q.value=c[2];src.connect(f);f.connect(g);g.connect(ac.destination);src.start();amb={g,level:c[3],stop:[src]};if(n===0){const l=ac.createOscillator(),depth=ac.createGain();l.frequency.value=.3;depth.gain.value=260;l.connect(depth);depth.connect(f.frequency);l.start();amb.stop.push(l)}}
+setInterval(()=>{const n=live&&R&&!R.over&&!$('menu').classList.contains('on')?boss():-1;if(n!==shown||(AMB[n]&&!amb&&ac)){shown=n;$('fx').className=n<0?'':'b'+n;document.querySelector('main').classList.toggle('quake',n===1);ambience(n)}if(amb)amb.g.gain.value=fxv/200*amb.level;tickN++;if(n===3&&tickN%11===0)play('buz');if(n===5&&tickN%4===0&&Math.random()<.7)play('ates');if(n===6&&tickN%6===0)play('kalp')},200);
+// Jokerler: her birinin artısı ve eksisi var
+const NJ=[['tek','Tek Haneli','Single Digit','+ Tek haneli blokta kayıp yarıya iner. − Çift haneli blokta %25 fazla.','+ Half loss on single digits. − 25% more on double digits.',6],
+['temel','Temel Ustası','Foundation Master','+ Alt 5 katta kayıp %40 az. − Üst katlarda %25 fazla.','+ 40% less loss on bottom 5 levels. − 25% more above.',6],
+['sarhos','Sarhoş Denge','Drunk Balance','+ Alttan çekince kayıp %40 az. − Üstten çekince %40 fazla.','+ 40% less loss low down. − 40% more up top.',7],
+['cambaz','Cambaz','Acrobat','+ Denge 40 altında kayıp %45 az. − Üstünde %15 fazla.','+ 45% less loss below 40. − 15% more above.',7],
+['tefeci','Tefeci','Moneylender','+ Aşama ödülü iki kat. − Her çekiş 2 fazla kayıp.','+ Double reward. − 2 extra loss per pull.',8],
+['simya','Simyacı','Alchemist','+ Altın blok 3 para. − Diğer bloklar %10 az puan.','+ Gold gives 3 coins. − Others score 10% less.',5],
+['barut','Barutçu','Gunpowder','+ Patlayıcı +30 puan. − Patlayıcı 6 fazla kayıp.','+ Explosives +30. − 6 extra loss.',6],
+['agir','Ağır Top','Heavyweight','+ 10 ve üstü 1,6 kat puan. − Bu bloklar 4 fazla kayıp.','+ 10 and up score 1.6x. − 4 extra loss.',7],
+['sigorta','Sigorta','Insurance','+ Bir kez yıkılmayı önler. − Eldeyken puanlar %10 az.','+ Stops one collapse. − 10% fewer points while held.',11],
+['orta','Merkezci','Centrist','+ Orta blok 3 kat puan. − Orta blok 4 fazla kayıp.','+ Middle scores 3x. − 4 extra loss.',7,'🎯'],
+['kenar','Kenarcı','Sider','+ Kenarda kayıp %35 az. − Orta blok bonusu yok.','+ 35% less loss on sides. − No middle bonus.',7,'📏'],
+['cesur','Kumarbaz','Gambler','+ Tüm puanlar %40 fazla. − Her çekiş 3 fazla kayıp.','+ 40% more points. − 3 extra loss.',8,'🎲'],
+['keskin','Tedbirli','Cautious','+ Kayıp %20 az. − Puan %20 az.','+ 20% less loss. − 20% fewer points.',5,'🐢']];
+const NK=[['slime','Slime Bombası','Slime Bomb','Seçilen kat ve komşuları 3 çekiş %70 az sarsılır, yıkılmaz.','Glues 3 levels for 3 pulls: 70% less loss, no collapse.',6],
+['kiris','Destek Kirişi','Support Beam','+40 denge.','+40 stability.',5],['rontgen','Röntgen','X-Ray','6 gizli bloğu gösterir.','Reveals 6 blocks.',3],
+['donus','Geri Dönüş','Take Back','Son bloğu yerine koyar, +20 denge.','Returns the last block, +20 stability.',5],['tuy','Tüy','Feather','Sonraki 2 çekiş dengeyi düşürmez.','Next 2 pulls cost nothing.',7],
+['ag','Örümcek Ağı','Spider Web','3 çekiş yıkılma yok, denge 25 altına inmez.','3 pulls: no collapse, stability stays at 25+.',6,'🕸️'],
+['yildiz','Kayan Yıldız','Shooting Star','Sonraki çekiş 3 kat puan.','Next pull scores 3x.',6,'🌠'],
+['kum','Kum Saati','Hourglass','Boss kuralını 3 çekiş durdurur.','Pauses the boss rule for 3 pulls.',4,'⏳']];
+[[J,NJ,'#7a3f8f'],[K,NK,'#2b6f8a']].forEach(([D,list,bg])=>list.forEach(([key,tr_,en,dt,de,price,icon])=>{D[key]=[EN?en:tr_,EN?de:dt,price];if(icon){IC[key]=art(bg,'<text x="20" y="28" font-size="22" text-anchor="middle">'+icon+'</text>');SFX[key]=[[72,0,.12,'triangle'],[79,.1,.25,'triangle',84]]}}));
+cost=(r,c,b,known)=>{let k=4+r*.65;if(left(r)<3)k+=3;if(c===1)k+=5;const z=boss(),low=r>4;if(z===0)k+=3;if(z===1&&(R.pulls+1)%3===0)k+=10;if(z===3&&c!==1)k+=4;if(z===5)k+=Math.min(6,R.pulls*.7);
+if(known){if(b.type==='patla')k+=8+(has('barut')?6:0);if(b.type==='yapis')k*=.5;if(has('tek'))k*=b.v<10?.5:1.25;if(has('agir')&&b.v>=10)k+=4}
+if(has('temel'))k*=low?.6:1.25;if(has('sarhos'))k*=low?.6:1.4;if(has('cambaz'))k*=R.stab<40?.55:1.15;if(has('tefeci'))k+=2;if(has('cesur'))k+=3;if(has('keskin'))k*=.8;if(has('orta')&&c===1)k+=4;if(has('kenar')&&c!==1)k*=.65;if(glued(r))k*=.3;return R.tuy>0?0:Math.round(k)};
+// Tarot büyü efekti
+document.head.insertAdjacentHTML('beforeend','<style>#cast{position:fixed;inset:0;z-index:27;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#b9a6ffcc,#4a3a9366 35%,#0000 70%);animation:sh 1.3s forwards}#cast svg{width:150px;filter:drop-shadow(0 0 24px #fff);animation:spinin .8s cubic-bezier(.3,1.6,.5,1)}#cast b{font:28px Bungee,Impact,sans-serif;text-shadow:0 3px 0 #000}@keyframes spinin{from{transform:scale(0) rotate(-1turn)}}</style>');
+function cast(k){const e=document.createElement('div');e.id='cast';e.innerHTML=IC[k]+'<b>'+K[k][0]+'</b>';document.body.append(e);setTimeout(()=>e.remove(),1300);for(let i=0;i<18;i++){const q=document.createElement('span');q.className='p';q.textContent=['✨','⭐','💫'][i%3];q.style.cssText='left:50%;top:50%;--x:'+Math.cos(i*.35)*220+'px;--y:'+Math.sin(i*.35)*160+'px';document.body.append(q);setTimeout(()=>q.remove(),800)}}
+const use1=use;use=(k,i)=>{const n=S.t.length;use1(k,i);if(S.t.length<n)cast(k)};
+const pick1=pick;pick=(r,c)=>{const n=S.t.length;pick1(r,c);if(S.t.length<n)cast('slime')};
 // Başlangıç avantajları: [gereken ante, simge, ad, açıklama, etki]
 const give=(s,pool)=>{const k=pool[rnd(pool.length)];S[s].push(k);got(k)},L=a=>a[EN?1:0];
 const PERKS=[[1,'💰',['Kumbara','Piggy Bank'],['3 fazla parayla başla.','Start with 3 extra coins.'],()=>S.coins+=3],
