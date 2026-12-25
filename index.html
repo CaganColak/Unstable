@@ -219,6 +219,9 @@ document.head.insertAdjacentHTML('beforeend','<style>.ov{opacity:0;transition:op
 function wipe(fn){if($('wipe'))return;const w=document.createElement('div');w.id='wipe';for(let i=0;i<8;i++){const b=document.createElement('i');b.style.animationDelay=(i%2)*.06+'s';w.append(b)}document.body.append(w);play('kiris',.1);setTimeout(fn,420);setTimeout(()=>w.remove(),900)}
 const menu0=menu;menu=()=>wipe(menu0);
 const go=$('play').onclick;$('play').onclick=()=>wipe(go);
-const splash=document.createElement('div');splash.id='splash';splash.className='ov on';splash.innerHTML='<button>'+(EN?'\u25b6 Tap to start':'\u25b6 Ba\u015flamak i\u00e7in dokun')+'</button>';document.body.append(splash);splash.onclick=()=>{music();splash.classList.remove('on');setTimeout(()=>splash.remove(),400)};
+const splash=document.createElement('div');splash.id='splash';splash.className='ov on';splash.innerHTML='<button>'+(EN?'\u25b6 Tap to start':'\u25b6 Ba\u015flamak i\u00e7in dokun')+'</button>';document.body.append(splash);
+// TV efektinde görünen tuşların olduğu yerleri boş bırak
+function holes(){let d='M0 0H'+innerWidth+'V'+innerHeight+'H0Z';document.querySelectorAll('button,input').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||getComputedStyle(e).visibility==='hidden')return;const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(t&&e.contains(t))d+='M'+(r.x-1)+' '+(r.y-1)+'h'+(r.width+2)+'v'+(r.height+5)+'h'+(-r.width-2)+'Z'});const v='path(evenodd, "'+d+'")';if(crt.style.clipPath!==v)crt.style.clipPath=v}
+setInterval(holes,60);splash.onclick=()=>{music();splash.classList.remove('on');setTimeout(()=>splash.remove(),400)};
 const space=e=>{if(e.code!=='Space'||e.target.tagName==='INPUT'||document.querySelector('.ov.on'))return;e.preventDefault();if(e.type==='keydown'&&!e.repeat)$('pull').click()};addEventListener('keydown',space);addEventListener('keyup',space);
 </script></body></html>
